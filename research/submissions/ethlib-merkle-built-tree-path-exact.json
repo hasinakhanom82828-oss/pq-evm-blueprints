@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact EthLib Merkle built-tree frontier: top value is the node, built path is the sibling path, first leaf past the tree aliases leaf zero (formal)",
+  "claim": "Contribution.result proves the exact frontier of the pinned EthLib perfect binary Merkle tree build (EthLib.Cryptography.Merkle.Tree build / Built.value / Built.path / node / path, for a pure hash and leaves): (1) the value at the top of the tree built under any position is exactly the node at that position; (2) for every height h and leaf index j below 2^h, the path read from the tree built at the root is exactly the sibling path of leaf j, so one build gives the node and every leaf path below it; (3) the bound is sharp in form: the built path of the first leaf past the tree, index 2^h, aliases the built path of leaf zero, because the read only sees the bits of the index below the height.",
+  "novelty": "Duplicate sweep 2026-12-20: bricks index for this track (872 research/submissions slugs) has no built-tree slug; GitHub PR search of this repo (open and closed) returns 0 for Built.path, Built.value and Merkle.build. Closest work is distinguished in prior_art. The built-tree value and path equalities with the sharp aliasing boundary over the pinned declarations are the contribution.",
+  "prior_art": [
+    {
+      "reference": "pq-evm-blueprints merged PR #1309 Merkle multiproof opening completeness (verify, helpers, single-leaf climb along path)",
+      "relationship": "Climb along the sibling path reaches the root, and multiproof verify completeness. Here the built tree itself: its top value is the node at its position and the path read from it is the sibling path, with the aliasing boundary at index 2^h; no build/Built.path claim is shared."
+    },
+    {
+      "reference": "pq-evm-blueprints closed PR #2600 Merkle Position ancestor/support law",
+      "relationship": "Position ancestor interval characterization. Here values and paths of the built tree over those positions, not the position relation."
+    },
+    {
+      "reference": "pq-evm-blueprints closed PR #1689 Merkle multiproof classification",
+      "relationship": "Multiproof covers/helpers/verify classification. Here the single built tree and its leaf paths; no multiproof claim is shared."
+    }
+  ],
+  "research_direction": "Built Merkle tree frontier: one build gives the node value and every leaf sibling path below it, with a sharp aliasing boundary",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "priority_evidence": "Pinned Policy v7 EthLib commit 102cfcdca98a8fd0979a0ca5d354147007f1ec96; Cryptography/Merkle/Tree.lean build/Built.path/node/path read from the pinned source compiled locally.",
+        "reference": "https://github.com/ethereum/EthLib/blob/102cfcdca98a8fd0979a0ca5d354147007f1ec96/EthLib/Cryptography/Merkle/Tree.lean",
+        "relationship": "Defines the perfect binary Merkle tree, its built form holding every node once, and the sibling path of a leaf.",
+        "title": "EthLib Cryptography.Merkle.Tree: perfect binary Merkle trees"
+      }
+    ],
+    "discovery_basis": "Three-gate sweep 2026-12-20 (872 bricks slugs, GitHub name search open+closed for Built.path/Built.value/Merkle.build/climb, closest-PR review) found no built-tree result on this track; the pinned definitions were read at the fresh pin and the exact built-tree frontier formulated and proved directly over the imported declarations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-merkle-built-tree-path-exact.json",
+    "reproduce": "Local Lean 4.36.0 --trust=0 against the pinned EthLib@102cfcdc Merkle.Tree module: exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/admit/native_decide/bv_decide. Hosted: pnp preflight PR_NUMBER --wait after opening the PR."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf60c5bec42a8c2d5fbdcb4c49c7c79d2e006b051",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): chose the built Merkle tree target after the duplicate sweep, formulated the top-value and built-path equalities with the aliasing boundary, and proved and locally verified it over the pinned EthLib declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Honest scope: pure hash and leaves in Id, every position, height and leaf index below 2^h, plus the aliasing at 2^h. No claim about oracle/monadic hash call counts, multiproofs, or any concrete hash function."
+}
